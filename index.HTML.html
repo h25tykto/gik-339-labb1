@@ -3,14 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <script src = script.js defer></script>
 </head>
 <body>
 
-
 </body>
 </html>
-
 <!-- UPPGIFT 1 Reflektion:
-För att koppla scriptet till HTML koden placeras criptet antingen i botten av filen eller i <head>. 
-Om scriptet placeras i head så används defer, vilket faktiskt är ett boolskt fält, för att visa för programmet att scriptet faktiskt ska användas-->
-<script src = script.js></script>
+För att koppla scriptet till HTML koden placeras scriptet antingen i botten av filen eller i <head>. 
+Om scriptet placeras i head så används defer för att visa för programmet att scriptet faktiskt ska användas-->
+
+<!-- Försök 2 
+*** Defer, async och placering:
+Defer är ett boolskt attribut, om den är med i taggen säger det till programmet 
+att scriptet ska laddas ner parallelt till att sidan laddas.
+JavaScript är entrådigt, bara en uppgift kan göras åt gången, om en uppgift tar tid stoppar det alla andra uppgifter. 
+Async innebär att programmet kan fortsätta arbeta utan att behöva vänta på dessa uppgifter, 
+om en process tar lång tid att utföra kan JavaScript fortsätta köra annan kod medans den väntar.
+Utan varken async eller defer skulle sciptet laddas ner först, exekveras på en gång och inte låta andra processer fortsätta
+inann den var klar vilket skulle hindra sidan från att laddas
+
+Att script-taggen låg utanför html-taggens kontext kan vara vanskligt, webbläsaren måste försöka hantera taggen som om den låg
+innuti kontexten. Om script-taggen tex låg före html-taggen skulle den kunna fösöka exekvera kod på element som inte definierats än.
+Men det är överlag bara tydligare att ha med src i head med defer
+
+*** Konsekvent kodstandard:
+En konsekvent kodstandard gör koden lättare att läsa, förstå och granska (speciellt för en själv några veckor senare).
+Det blir enklare att se hur det hänger ihop, hitta misstag och, om man inte hittar dem i tid,
+vart man ska leta när det blir fel. Jag hade velat varit mer konsekvent med min placering,
+jag hade ett kodblock med console.log:s som inte kördes alls för att det låg efter en return, jag hade dessutom semikolon på
+vissa ställen men inte andra
+
+*** "Exakt lika":
+Två likamed tecken är en mindre strikt jämförelse, JavaScript påverkar värdena, 0 och "0" är inte exakt samma, de är 
+av olika typer, string och int, men med == blir de ända true, noll och noll. 
+tre likamed tecken jämför strikt och värdenas typer förändras inte, 0 === "0" ger falskt, int =/= string
+Sammanfattningsvis; Exakt lika inkluderar typ, JavaScript gör inga konverteringar eller andra gissningar för att avgöra
+
+*** Uppgift 5 - Ogiltigt input:
+I funktionen finns det risker för oväntade resultat från isNaN. Tillexempel, vilket jag lärde mig nu,
+kan "" och false betraktas som tal av isNaN, trots att det inte är det som funktionen vill ha.
+Att en funktion kan agera på ett sätt man inte förväntar sig eller är medveten om gör det väldigt svårt att förstå 
+varför saker man inte trodde var möjliga händer och vart man ens ska börja leta efter orsaken.
+Det matematiska begreppet "völ definierat" handlar här om att det ska finnas en entydig tolkning som inte kan varierar
+-->
+
+

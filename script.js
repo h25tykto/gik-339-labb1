@@ -10,6 +10,11 @@
     let sum = false
     const add = (num1, num2) => 
     {
+        console.log(num1 == 0);
+        console.log(num2 === '0');
+        console.log(num2 === 0);
+        console.log(num1 == NaN);
+        
         num1 ? "thruty" : "falsy"
         
         if(num1 != null && num2 != null && !isNaN(num1) && !isNaN(num2))
@@ -20,11 +25,6 @@
         {   
             return "Input inkorrekt"
         }
-        
-        console.log(num1 == 0);
-        console.log(num2 === '0');
-        console.log(num2 === 0);
-        console.log(num1 == NaN);
     }
     console.log(add(sum,1))
     console.log(add("0", 3))
